@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Jesus TERAN GODOY — Portfolio de compétences</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fcf7f2;
+      --bg-alt: #ffffff;
+      --accent: #a1886e;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(15,23,42,0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAVBAR always on top */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgb(161, 136, 110);
+      border-bottom: 1px solid rgba(252, 247, 242);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color:#fcf7f2;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
+      color:#fcf7f2;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    main section {
+      padding: 56px 0;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      color: #7a4c24; /* marron foncé */
+    }
+
+    p.muted, span.muted {
+      color: var(--muted);
+    }
+
+    /* HERO / ACCUEIL */
+    #accueil {
+      padding-top: 40px;
+      background: #d1cabe;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 2.9rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-role {
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: #7a4c24;
+      margin-bottom: 16px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(82, 56, 26, 0.445);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--accent);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(82, 56, 26, 0.445);
+    }
+
+    .hero-photo-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      box-shadow: 0 16px 30px rgba(82, 56, 26, 0.226);
+      border: 3px solid #7a4c24;
+    }
+
+    /* Cartes / grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff2e7cb;
+      color: var(--accent);
+      color: #7a4c24;
+      border: 1px solid #d8c2ae;
+      font-weight: 500;
+      font-size: 0.75rem;
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    /* Table progression (si tu en utilises ailleurs) */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--bg-alt);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #eff6ff;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* CV bloc */
+    .cv-list li {
+      margin-bottom: 6px;
+    }
+
+    .cv-viewer {
+      margin-top: 16px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .cv-iframe {
+      width: 100%;
+      height: 900px; /* ajuste si tu veux plus/moins haut */
+      border: 0;
+    }
+
+
+    /* Contact */
+    form {
+      display: grid;
+      gap: 12px;
+      max-width: 480px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0 26px;
+      margin-top: 24px;
+      font-size: 0.85rem;
+    }
+
+    footer .footer-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Badges de langages / techno */
+    .skills-badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .skills-badges h4 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff2e7cb;
+      border: 1px solid #d8c2ae;
+      font-size: 0.8rem;
+      color: #7a4c24;
+      font-weight: 550;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-photo-wrapper {
+        justify-content: flex-start;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="site-header">
+    <div class="container nav">
+      <div class="logo">Jesus TERAN GODOY</div>
+      <nav class="nav-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="accueil">
+      <div class="container hero">
+        <div>
+          <span class="hero-tag">Portfolio de compétences – BUT Informatique (AGED)</span>
+          <h1>Jesus TERAN GODOY</h1>
+          <p class="hero-role">DÉVELOPPEUR WEB & DATA ANALYST</p>
+          <p class="hero-subtitle">
+            Étudiant en 3ᵉ année de B.U.T. Informatique, spécialité
+            Administration, gestion et exploitation des données. Je conçois des
+            applications web et j’exploite des données pour aider à la décision.
+          </p>
+          <p class="muted">
+            Ce site présente la progression de mes compétences depuis le BUT 1,
+            à travers mes projets universitaires, personnels et mon stage de
+            data analyst chez LalaChante Toulouse. Il est pensé comme un support
+            d’entretien pour un recruteur (stage, alternance ou premier emploi).
+          </p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#projets">Découvrir mes projets</a>
+            <a class="btn btn-secondary" href="#competences">Voir mes compétences</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrapper">
+          <!-- Mets ta photo dans /images/photo-profil.jpg -->
+          <img src="images/photo-profil.jpg" alt="Photo de Jesus Teran" class="hero-photo">
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETENCES -->
+    <section id="competences">
+      <div class="container">
+        <h2>Compétences clés</h2>
+        <p class="muted">
+          Cette section reprend les 6 compétences du programme national du
+          B.U.T. Informatique, reformulées pour un recruteur, ainsi que des
+          compétences complémentaires qui ne figurent pas explicitement dans le PN.
+        </p>
+
+        <!-- Compétences du PN -->
+        <div class="grid" style="margin-top: 24px;">
+          <!-- Réaliser -->
+          <article class="card" id="c-realiser">
+            <h3>Réaliser des applications informatiques</h3>
+            <p>
+              Concevoir et développer des applications, du premier prototype
+              jusqu’à une version fonctionnelle utilisable par un client
+              (interface, logique métier, accès aux données).
+            </p>
+            <p class="muted">
+              <strong>Progression :</strong><br>
+              BUT 1 : petites applications en C / Java et premières pages web.<br>
+              BUT 2 : sites complets (cabinet médical, gestion immobilière).<br>
+              Stage : participation à des outils utilisés au quotidien par le studio.
+            </p>
+          </article>
+
+          <!-- Optimiser -->
+          <article class="card" id="c-optimiser">
+            <h3>Optimiser un programme</h3>
+            <p>
+              Choisir les bons algorithmes et structures de données pour rendre
+              une application plus efficace et plus robuste (temps d’exécution,
+              fiabilité, lisibilité du code).
+            </p>
+            <p class="muted">
+              <strong>Progression :</strong><br>
+              BUT 1 : bases de l’algorithmique et de la complexité.<br>
+              BUT 2 : sélection d’algorithmes adaptés à un problème donné.<br>
+              Projets perso : optimisation des traitements sur des jeux de données volumineux.
+            </p>
+          </article>
+
+          <!-- Administrer -->
+          <article class="card" id="c-administrer">
+            <h3>Administrer des systèmes et services</h3>
+            <p>
+              Installer un poste de travail, configurer les outils nécessaires
+              au développement et déployer des services dans une architecture réseau.
+            </p>
+            <p class="muted">
+              <strong>Progression :</strong><br>
+              BUT 1 : installation d’environnements de dev (IDE, bases locales).<br>
+              BUT 2 : configuration de serveurs web / BD pour les projets.<br>
+              Stage : mise en place et suivi d’outils pour le studio LalaChante.
+            </p>
+          </article>
+
+          <!-- Gérer -->
+          <article class="card" id="c-gerer">
+            <h3>Gérer et exploiter des données</h3>
+            <p>
+              Concevoir, optimiser et administrer des bases de données, puis
+              mettre en place des systèmes d’information décisionnels
+              (indicateurs, tableaux de bord).
+            </p>
+            <p class="muted">
+              <strong>Progression :</strong><br>
+              BUT 1 : modèles relationnels et premières requêtes SQL.<br>
+              BUT 2 : optimisation et sécurisation d’une base de données.<br>
+              Stage : exploitation de données réelles pour le pilotage de l’activité.
+            </p>
+          </article>
+
+          <!-- Conduire -->
+          <article class="card" id="c-conduire">
+            <h3>Conduire un projet informatique</h3>
+            <p>
+              Identifier les besoins des utilisateurs, planifier les tâches,
+              suivre l’avancement et présenter les résultats d’un projet à un
+              client ou à un encadrant.
+            </p>
+            <p class="muted">
+              <strong>Progression :</strong><br>
+              BUT 1 : mini-projets avec comptes rendus réguliers.<br>
+              BUT 2 : projets en binôme et en équipe de 5 avec soutenance.<br>
+              Stage : suivi des demandes du studio et ajustement des livrables.
+            </p>
+          </article>
+
+          <!-- Collaborer -->
+          <article class="card" id="c-collaborer">
+            <h3>Collaborer au sein d’une équipe</h3>
+            <p>
+              Travailler efficacement avec d’autres développeurs, partager le
+              code (Git), situer son rôle dans l’équipe et communiquer avec des
+              profils non techniques.
+            </p>
+            <p class="muted">
+              <strong>Progression :</strong><br>
+              BUT 1 : travaux de groupe et présentations orales.<br>
+              BUT 2 : utilisation de Git/GitHub sur des projets en équipe.<br>
+              Stage : collaboration avec l’équipe et vulgarisation auprès du grand public.
+            </p>
+          </article>
+        </div>
+
+        <!-- Compétences complémentaires hors PN -->
+        <h3 style="margin-top: 32px;">Compétences complémentaires</h3>
+        <article class="card" id="c-hors-pn">
+          <h3>Compétences complémentaires hors programme</h3>
+          <p>
+            Certaines compétences ne figurent pas explicitement dans le PN,
+            mais sont importantes pour mon projet professionnel et pour un
+            recruteur.
+          </p>
+          <ul class="muted">
+            <li>Bilingue français – espagnol.</li>
+            <li>Vulgarisation et accompagnement de publics non spécialistes
+                (expérience en studio d’enregistrement grand public).</li>
+            <li>Sens du visuel : mise en page web et data visualisation claire.</li>
+            <li>Esprit d’équipe et persévérance développés par la pratique du sport.</li>
+          </ul>
+        </article>
+
+        <!-- Langages & techno -->
+        <h3 style="margin-top: 32px;">Langages & technologies utilisés</h3>
+        <p class="muted">
+          Liste non exhaustive des langages et outils que j’ai utilisés dans mes
+          projets de B.U.T., projets personnels et stage.
+        </p>
+
+        <div class="skills-badges">
+          <div>
+            <h4>Languages de développement</h4>
+            <div class="pill-row">
+              <span class="pill">Java</span>
+              <span class="pill">C</span>
+              <span class="pill">Python</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">PHP</span>
+              <span class="pill">HTML / CSS</span>
+            </div>
+          </div>
+          <div>
+            <h4>Données & bases</h4>
+            <div class="pill-row">
+              <span class="pill">SQL (MySQL / PostgreSQL)</span>
+              <span class="pill">Power BI</span>
+              <span class="pill">Looker Studio</span>
+              <span class="pill">KNIME</span>
+              <span class="pill">PHPMyAdmin</span>
+              <span class="pill">Talend</span>
+              <span class="pill">SQLDeveloper</span>
+              <span class="pill">Postman</span>
+            </div>
+          </div>
+          <div>
+            <h4>Outils & collaboration</h4>
+            <div class="pill-row">
+              <span class="pill">Git / GitHub</span>
+              <span class="pill">VS Code</span>
+              <span class="pill">Linux / ligne de commande</span>
+              <span class="pill">Discord</span>
+              <span class="pill">Trello</span>
+            </div>
+          </div>
+          <div>
+            <h4>Librairies utilisées</h4>
+            <div class="pill-row">
+              <span class="pill">Tensorflow (réseaux de neurones)</span>
+              <span class="pill">Chart.js(visualisation)</span>
+              <span class="pill">Scikit-learn (TF-IDF, similarité cosinus)</span>
+              <span class="pill">Pandas</span>
+              <span class="pill">NumPy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="projets">
+      <div class="container">
+        <h2>Projets universitaires et stage</h2>
+        <p class="muted">
+          Chaque projet est présenté du point de vue du besoin, de la solution et
+          des résultats. Les compétences associées renvoient vers la section
+          <a href="#competences">Compétences</a> (transitivité demandée).
+        </p>
+
+        <div class="grid" style="margin-top: 24px;">
+          <!-- StackOverflow -->
+          <article class="card" id="p-so">
+            <h3>Tableau de bord StackOverflow 2023</h3>
+            <span class="tag">Projet universitaire en groupe de 2</span>
+            <p>
+              Analyse d’un jeu de données issu de l’enquête StackOverflow 2023
+              (profils, salaires, technologies des développeurs).
+            </p>
+            <ul class="muted">
+              <li>Extraction et préparation de données JSON.</li>
+              <li>Calcul d’indicateurs (revenus moyens, expérience, techno).</li>
+              <li>Tableau de bord web interactif en JavaScript / Chart.js.</li>
+            </ul>
+            <p>
+              <strong>Compétences mobilisées :</strong>
+              <a href="#c-gerer">Gérer et exploiter des données</a>,
+              <a href="#c-realiser">Réaliser des applications informatiques</a>,
+              <a href="#c-collaborer">Collaborer au sein d’une équipe</a>.
+            </p>
+          </article>
+
+          <!-- Site cabinet -->
+          <article class="card" id="p-site-cabinet">
+            <h3>Site web pour un cabinet médical</h3>
+            <span class="tag">Projet universitaire en groupe de 2</span>
+            <p>
+              Développement d’un site web pour faciliter la gestion des
+              rendez-vous d’un cabinet médical.
+            </p>
+            <ul class="muted">
+              <li>Interfaces pour la prise et la consultation des rendez-vous.</li>
+              <li>Gestion des informations patients / praticiens en base de données.</li>
+              <li>Travail en binôme, intégration front/back.</li>
+            </ul>
+            <p>
+              <strong>Compétences mobilisées :</strong>
+              <a href="#c-realiser">Réaliser des applications informatiques</a>,
+              <a href="#c-conduire">Conduire un projet informatique</a>,
+              <a href="#c-collaborer">Collaborer au sein d’une équipe</a>.
+            </p>
+          </article>
+
+          <!-- Gestion immo -->
+          <article class="card" id="p-gestion-immo">
+            <h3>Application de gestion immobilière</h3>
+            <span class="tag">Projet universitaire en groupe de 5</span>
+            <p>
+              Application permettant de gagner du temps et de réduire les erreurs
+              lors de la gestion d’un parc immobilier.
+            </p>
+            <ul class="muted">
+              <li>Automatisation des calculs de charges et d’impôts.</li>
+              <li>Génération de factures pour propriétaires et locataires.</li>
+              <li>Organisation du travail en groupe (répartition par modules).</li>
+            </ul>
+            <p>
+              <strong>Compétences mobilisées :</strong>
+              <a href="#c-realiser">Réaliser des applications informatiques</a>,
+              <a href="#c-gerer">Gérer et exploiter des données</a>,
+              <a href="#c-conduire">Conduire un projet informatique</a>,
+              <a href="#c-collaborer">Collaborer au sein d’une équipe</a>.
+            </p>
+          </article>
+
+          <!-- Visualisation du changement climatique -->
+          <article class="card" id="p-climat">
+            <h3>Visualiser le changement climatique</h3>
+            <span class="tag">Projet universitaire en groupe de 5</span>
+            <p>
+              Analyse et visualisation de données de températures, de population et
+              d’émissions de CO₂ pour montrer la réalité du changement climatique sur
+              les 60 dernières années.
+            </p>
+            <ul class="muted">
+              <li>Intégration de données publiques (Banque mondiale, séries climat) dans une base de données.</li>
+              <li>Calcul d’indicateurs par pays / région : évolution des températures, émissions de CO₂, liens avec la population.</li>
+              <li>Création de visualisations interactives pour convaincre décideurs et grand public.</li>
+            </ul>
+            <p>
+              <strong>Compétences mobilisées :</strong>
+              <a href="#c-gerer">Gérer et exploiter des données</a>,
+              <a href="#c-realiser">Réaliser des applications informatiques</a>,
+              <a href="#c-conduire">Conduire un projet informatique</a>,
+              <a href="#c-collaborer">Collaborer au sein d’une équipe</a>.
+            </p>
+          </article>
+
+          <!-- Moteur de recherche et de recommandation de séries -->
+          <article class="card" id="p-reco-series">
+            <h3>Moteur de recherche & recommandations de séries TV</h3>
+            <span class="tag">Projet universitaire en groupe de 2</span>
+            <p>
+              À partir des sous-titres de 128 séries, conception d’un moteur de
+              recherche par mots-clés et d’un moteur de recommandation exposés via
+              des API REST et une interface web.
+            </p>
+            <ul class="muted">
+              <li>Nettoyage et indexation des sous-titres (TF-IDF, similarité cosinus) pour la recherche.</li>
+              <li>Conception d’une base de données (séries, utilisateurs, notes, langues).</li>
+              <li>Fonctionnalités : recherche, recommandations personnalisées, notation des séries.</li>
+            </ul>
+            <p>
+              <strong>Compétences mobilisées :</strong>
+              <a href="#c-realiser">Réaliser des applications informatiques</a>,
+              <a href="#c-optimiser">Optimiser un programme</a>,
+              <a href="#c-gerer">Gérer et exploiter des données</a>,
+              <a href="#c-conduire">Conduire un projet informatique</a>,
+              <a href="#c-collaborer">Collaborer au sein d’une équipe</a>.
+            </p>
+          </article>
+
+          <!-- Stage -->
+          <article class="card" id="p-stage">
+            <h3>(Stage) Tableau de bord d’activité LalaChante</h3>
+            <span class="tag">Projet professionnel</span>
+            <p>
+              Pendant mon stage chez LalaChante Toulouse, j’ai réalisé un tableau de bord
+              pour suivre le chiffre d’affaires et l’activité du studio.
+            </p>
+            <ul class="muted">
+              <li>Regroupement des données de l’application, des réservations et de la comptabilité.</li>
+              <li>Création d’indicateurs clés : CA par prestation, nombre de sessions, taux d’annulation, fréquentation.</li>
+              <li>Tableau de bord interactif pour le gérant, ajusté grâce aux retours de l’équipe.</li>
+            </ul>
+            <p>
+              <strong>Compétences mobilisées :</strong>
+              <a href="#c-gerer">Gérer et exploiter des données</a>,
+              <a href="#c-realiser">Réaliser des applications informatiques</a>,
+              <a href="#c-conduire">Conduire un projet informatique</a>,
+              <a href="#c-collaborer">Collaborer au sein d’une équipe</a>.
+            </p>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CV -->
+    <section id="cv">
+    <div class="container">
+      <h2>Curriculum vitæ</h2>
+      <p class="muted">
+        Mon CV détaillé présente mon parcours académique (BUT Informatique,
+        Bac STI2D) ainsi que mes compétences techniques et expériences.
+      </p>
+
+      <div class="cv-viewer">
+        <iframe
+          class="cv-iframe"
+          src="docs/CV-Jesus-Teran.pdf"
+          title="CV - Jesus Teran">
+        </iframe>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <a class="btn btn-secondary" href="docs/CV-Jesus-Teran.pdf" target="_blank" rel="noopener">
+          Ouvrir / Télécharger le CV (PDF)
+        </a>
+      </div>
+    </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2>Me contacter</h2>
+        <p class="muted">
+          N’hésitez pas à me contacter pour échanger sur un stage, une
+          alternance ou un premier emploi en développement ou en data.
+        </p>
+
+        <div class="grid" style="margin-top: 24px;">
+          <div>
+            <!-- Formulaire simple -->
+            <form action="https://formspree.io/f/https://formspree.io/f/mdaznvov" method="POST">
+            <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+            <input type="text" name="_gotcha" style="display:none">
+              <div>
+                <label for="nom">Nom</label>
+                <input id="nom" name="nom" required>
+              </div>
+              <div>
+                <label for="email">Adresse e-mail</label>
+                <input id="email" name="email" type="email" required>
+              </div>
+              <div>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top: 4px;">
+                Envoyer
+              </button>
+              <input type="hidden" name="_template" value="table">
+            </form>
+          </div>
+
+          <div>
+            <p><strong>Email :</strong>
+              <a href="mailto:jesus.teran.godoy@gmail.com">jesus.teran.godoy@gmail.com</a>
+            </p>
+            <p><strong>Téléphone :</strong> 06&nbsp;10&nbsp;79&nbsp;09&nbsp;19</p>
+            <p><strong>Adresse :</strong> Escalquens (31)</p>
+            <p><strong>GitHub :</strong> <a href="https://github.com/jesust1" target="_blank">jesust1</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span class="muted">© <span id="year"></span> Jesus TERAN GODOY</span>
+      <span class="muted">Portfolio de compétences</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
